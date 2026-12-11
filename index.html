@@ -217,7 +217,7 @@ form.addEventListener('submit',function(e){e.preventDefault();
 var v=function(k){return d.getElementById(k).value.trim()};
 btn.disabled=true;st.textContent='Sending...';
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-body:JSON.stringify({access_key:'YOUR_ACCESS_KEY',name:v('fn'),email:v('fe'),subject:v('fs'),message:v('fm'),from_name:'Portfolio Website',botcheck:form.botcheck.checked})})
+body:JSON.stringify({access_key:'',name:v('fn'),email:v('fe'),subject:v('fs'),message:v('fm'),from_name:'Portfolio Website',botcheck:form.botcheck.checked})})
 .then(function(r){return r.json()})
 .then(function(j){if(j.success){st.textContent='Thank you! Your message has been sent.';form.reset()}else{st.textContent='Could not send. Please email me directly.'}})
 .catch(function(){st.textContent='Network error. Please try again.'})
