@@ -183,12 +183,13 @@ footer{position:relative;z-index:2;padding:48px 0 52px;text-align:center;color:v
 <a class="cc glass tilt" href="https://github.com/dharanidhara448-star/github_dhara" target="_blank" rel="noopener"><div class="ico"><svg class="ic"><use href="#gh"/></svg></div><div><b>GitHub</b><span>dharanidhara448-star</span></div></a>
 </div>
 <form class="form glass rv" id="cform">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
 <label>Your name<input id="fn" required autocomplete="name"></label>
 <label>Your email<input id="fe" type="email" required autocomplete="email"></label>
 <label>Subject<input id="fs" required></label>
 <label>Message<textarea id="fm" required></textarea></label>
 <button class="btn main" type="submit">Send message <svg class="ic" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg></button>
-<small>This opens your email app with the message ready to send.</small>
+<small id="fstat">Your message goes straight to my inbox.</small>
 </form>
 </section>
 </main>
@@ -211,9 +212,16 @@ c.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;v
 c.addEventListener('pointerleave',function(){c.style.transform=''})});
 var gl=d.getElementById('glow');
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){addEventListener('pointermove',function(e){gl.style.transform='translate('+(e.clientX-210)+'px,'+(e.clientY-210)+'px)'},{passive:true})}
-d.getElementById('cform').addEventListener('submit',function(e){e.preventDefault();var v=function(k){return d.getElementById(k).value.trim()};
-var body='Name: '+v('fn')+'\nEmail: '+v('fe')+'\n\n'+v('fm');
-location.href='mailto:dharanidhara448@gmail.com?subject='+encodeURIComponent(v('fs'))+'&body='+encodeURIComponent(body)});
+var form=d.getElementById('cform'),st=d.getElementById('fstat'),btn=form.querySelector('button');
+form.addEventListener('submit',function(e){e.preventDefault();
+var v=function(k){return d.getElementById(k).value.trim()};
+btn.disabled=true;st.textContent='Sending...';
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({access_key:'YOUR_ACCESS_KEY',name:v('fn'),email:v('fe'),subject:v('fs'),message:v('fm'),from_name:'Portfolio Website',botcheck:form.botcheck.checked})})
+.then(function(r){return r.json()})
+.then(function(j){if(j.success){st.textContent='Thank you! Your message has been sent.';form.reset()}else{st.textContent='Could not send. Please email me directly.'}})
+.catch(function(){st.textContent='Network error. Please try again.'})
+.then(function(){btn.disabled=false})});
 })();
 </script>
 </body>
