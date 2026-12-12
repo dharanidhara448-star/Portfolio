@@ -10,7 +10,7 @@ Show Image Show Image Show Image Show Image
 
 🌐 Live Demo
 
-👉 portfolio-gold-five-49.vercel.app
+👉portfolio: https://portfolio-gold-five-49.vercel.app
 
 📖 About This Project
 
