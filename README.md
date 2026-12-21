@@ -1,4 +1,4 @@
-Dhara | Portfolio
+Dharani | Portfolio
 
 MCA student aiming for Software Developer and Data Engineer roles
 
@@ -97,4 +97,4 @@ I would love to hear about internships, entry-level roles or project ideas.
 
 ⭐ If you like this portfolio, a star on the repo means a lot!
 
-© Dhara
+© Dharani
