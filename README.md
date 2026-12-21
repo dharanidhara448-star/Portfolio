@@ -10,7 +10,7 @@ Show Image Show Image Show Image Show Image
 
 🌐 Live Demo
 
-👉portfolio: https://portfolio-gold-five-49.vercel.app
+👉portfolio: https://itsdhara.vercel.app
 
 📖 About This Project
 
@@ -93,7 +93,7 @@ I would love to hear about internships, entry-level roles or project ideas.
 📧 Email: dharanidhara448@gmail.com
 💼 LinkedIn: linkedin.com/in/dharanidhara05
 🐙 GitHub: dharanidhara448-star
-🌐 Portfolio: portfolio-gold-five-49.vercel.app
+🌐 Portfolio: itsdhara.vercel.app
 
 ⭐ If you like this portfolio, a star on the repo means a lot!
 
